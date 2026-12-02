@@ -1,55 +1,61 @@
-# tw-salary：台灣上市櫃公司薪資查詢 Skill
+# tw-salary: Taiwan Listed Company Salary Lookup Skill
 
-一個 [Claude Code](https://claude.com/claude-code) Agent Skill。對 Claude 說「幫我搜尋群聯薪水」，就會從公開資訊觀測站抓取該公司**歷年**的員工薪資中位數、平均年薪、同業平均、福利費用與產業排名，整理成表格並附上解讀。
+**English** | [繁體中文](README.zh-TW.md)
 
-也可以當作一般命令列工具單獨使用。
+A [Claude Code](https://claude.com/claude-code) Agent Skill. Ask Claude something like "幫我搜尋群聯薪水" ("look up Phison's salaries") and it fetches the company's **historical** employee salary median, average annual pay, industry peer average, benefit expenses and industry ranking from the Market Observation Post System (MOPS), then presents them as tables with a short analysis.
 
-## 功能
+It also works as a standalone command-line tool.
 
-- 以公司**簡稱或股票代號**查詢上市、上櫃公司（例如 `群聯`、`2330`、`聯發科`）
-- 歷年（民國 107 年度／2018 年起）非主管全時員工薪資**平均數、中位數**與年增率
-- **同業平均**與該公司中位數在產業內的**排名**
-- 含主管的全體員工**平均薪資費用、平均福利費用**
-- 114 年度（2025 年）起的**男女薪資**平均數、中位數
-- 支援多家公司比較；`--json` 輸出供其他程式使用
-- 只依賴 Python 標準函式庫，無須安裝套件；自動快取
+## Features
 
-## 安裝
+- Look up TWSE-listed and TPEx (OTC) companies by **short name or stock code** (e.g. `群聯`, `2330`, `聯發科`)
+- Yearly salary **average and median** for full-time non-managerial employees since fiscal year ROC 107 (2018), with year-over-year change
+- **Industry peer average**, and the company's **rank** by median within its industry
+- Average **salary expense and benefit expense** per employee for all employees (including managers)
+- **Salary by gender** (average and median), disclosed from fiscal year ROC 114 (2025)
+- Compare multiple companies; `--json` output for use by other programs
+- Python standard library only, nothing to install; results are cached automatically
 
-需要 Python 3.9 以上。
+## Installation
+
+Requires Python 3.9 or later.
 
 ```bash
 git clone https://github.com/MinKuanIsHere/tw-salary-skill.git
 
-# 個人層級：所有專案都能用
+# Personal scope: available in all projects
 cp -r tw-salary-skill/tw-salary ~/.claude/skills/
 
-# 或專案層級：只在某個專案使用
-cp -r tw-salary-skill/tw-salary <你的專案>/.claude/skills/
+# Or project scope: available in one project only
+cp -r tw-salary-skill/tw-salary <your-project>/.claude/skills/
 ```
 
-重新啟動 Claude Code 後即可使用。
+Restart Claude Code to load the skill.
 
-## 使用方式
+## Usage
 
-### 在 Claude Code 中
+### In Claude Code
 
 ```
-幫我搜尋群聯薪水
-比較台積電、聯發科、瑞昱的薪水
-矽格的員工福利如何？
+幫我搜尋群聯薪水                         (Look up Phison's salaries)
+比較台積電、聯發科、瑞昱的薪水            (Compare TSMC, MediaTek and Realtek)
+Look up the salary history of 2330
 ```
 
-### 命令列
+### Command line
 
 ```bash
 python3 tw-salary/scripts/tw_salary.py 群聯
-python3 tw-salary/scripts/tw_salary.py 2330 --from 112   # 從民國 112 年度起
-python3 tw-salary/scripts/tw_salary.py 聯發科 --json      # JSON 輸出（單位：仟元/人）
-python3 tw-salary/scripts/tw_salary.py 瑞昱 --refresh     # 忽略快取重新抓取
+python3 tw-salary/scripts/tw_salary.py 2330 --from 112   # from fiscal year ROC 112 (2023)
+python3 tw-salary/scripts/tw_salary.py 聯發科 --json      # JSON output (unit: NT$ thousand per person)
+python3 tw-salary/scripts/tw_salary.py 瑞昱 --refresh     # ignore the cache and refetch
 ```
 
-### 範例輸出
+Cache location: `$TW_SALARY_CACHE`, or `~/.cache/tw-salary/` if unset.
+
+### Sample output
+
+Output labels are in Traditional Chinese. Unit: NT$10,000 per person per year. Years are shown as ROC year (Gregorian year).
 
 ```
 台積電（2330，上市，半導體業）　單位：萬元/人/年　資料來源：公開資訊觀測站
@@ -74,42 +80,53 @@ python3 tw-salary/scripts/tw_salary.py 瑞昱 --refresh     # 忽略快取重新
 114(2025)  76,907     409.3  +22.90%         258.0         442.5         284.1          5/87
 ```
 
-## 資料來源
+| Label | Meaning |
+|---|---|
+| 非主管全時員工薪資 | Salary of full-time non-managerial employees |
+| 員工數 / 平均數 / 中位數 | Headcount / average / median |
+| 平均變動 / 中位變動 | YoY change of average / median |
+| 同業平均 | Industry peer average |
+| 中位數產業排名 | Rank by median within the industry |
+| 性別薪資（男性 / 女性） | Salary by gender (male / female) |
+| 全體員工薪資與福利費用 | Salary and benefit expenses, all employees incl. managers |
+| 平均薪資 / 平均福利費用 | Average salary expense / average benefit expense |
 
-所有薪資數據皆取自上市櫃公司依法申報、由主管機關公開的資料：
+## Data Sources
 
-| 資料 | 來源 | 網址 |
+All salary figures come from filings that listed companies are legally required to submit, published by the regulators:
+
+| Data | Source | URL |
 |---|---|---|
-| 非擔任主管職務之全時員工薪資資訊（t100sb15） | 公開資訊觀測站（MOPS），臺灣證券交易所 | https://mopsov.twse.com.tw/mops/web/t100sb15 |
-| 員工福利費用及薪資費用（t100sb14） | 公開資訊觀測站（MOPS），臺灣證券交易所 | https://mopsov.twse.com.tw/mops/web/t100sb14 |
-| 上市公司基本資料（代號、簡稱、產業別） | 臺灣證券交易所 OpenAPI | https://openapi.twse.com.tw/v1/opendata/t187ap03_L |
-| 上櫃公司基本資料（代號、簡稱、產業別） | 證券櫃檯買賣中心 OpenAPI | https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O |
+| Salary of full-time non-managerial employees (t100sb15) | Market Observation Post System (MOPS), Taiwan Stock Exchange | https://mopsov.twse.com.tw/mops/web/t100sb15 |
+| Employee benefit and salary expenses (t100sb14) | Market Observation Post System (MOPS), Taiwan Stock Exchange | https://mopsov.twse.com.tw/mops/web/t100sb14 |
+| Listed company profiles (code, short name, industry) | Taiwan Stock Exchange OpenAPI | https://openapi.twse.com.tw/v1/opendata/t187ap03_L |
+| OTC company profiles (code, short name, industry) | Taipei Exchange (TPEx) OpenAPI | https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O |
 
-參考專案：[twjackysu/TWSEMCPServer](https://github.com/twjackysu/TWSEMCPServer)。
+Reference project: [twjackysu/TWSEMCPServer](https://github.com/twjackysu/TWSEMCPServer).
 
-### 指標說明
+### Metrics
 
-- **非主管全時員工薪資**：不含經理人，較能代表一般員工。
-- **全體員工平均薪資／福利費用**：含主管，可能被高階主管拉高。
-- 薪資為**年度總薪酬**（本薪、加班費、獎金、員工酬勞等），不是月薪 × 12。
-- **同業平均**為 MOPS 依公司所屬市場（上市／上櫃）與產業別計算的平均，上市與上櫃公司的同業平均不能直接互比。
-- **產業排名**為本工具依同年度、同市場、同產業別公司的申報值自行計算。
+- **Non-managerial full-time employee salary** excludes managers, so it better represents typical employees.
+- **All-employee average salary / benefit expense** includes managers and may be pulled up by senior executives.
+- Salary is **total annual compensation** (base pay, overtime, bonuses, employee profit sharing, etc.), not monthly pay × 12.
+- **Industry peer average** is computed by MOPS per market (listed / OTC) and industry category. Peer averages for listed and OTC companies are not directly comparable.
+- **Industry rank** is computed by this tool from filings of companies in the same year, market and industry category.
 
-## 限制
+## Limitations
 
-- 僅涵蓋**上市、上櫃**公司；興櫃、未上市及已下市公司查不到。
-- 最新年度資料於公司股東會年報申報後（約每年 5–7 月）才陸續公布。
-- 公開資訊觀測站回應較慢，第一次查詢某產業約需 20–40 秒；請勿大量、高頻率地查詢，以免對公共服務造成負擔。
-- MOPS 的網頁格式若有變動，解析可能失效，歡迎回報 issue。
+- Only **TWSE-listed and TPEx (OTC)** companies are covered. Emerging-stock, unlisted and delisted companies are not available.
+- Data for the latest fiscal year is published gradually after companies file their annual reports (around May–July each year).
+- MOPS responds slowly; the first lookup for an industry takes about 20–40 seconds. Please avoid heavy or high-frequency querying, which burdens a public service.
+- If MOPS changes its page format, parsing may break. Please open an issue if you notice this.
 
-## 免責聲明
+## Disclaimer
 
-- 本工具為**非官方**的個人專案，與臺灣證券交易所、證券櫃檯買賣中心、公開資訊觀測站及任何上市櫃公司**均無關聯**。
-- 數據由程式自動擷取並解析公開資料，**可能因來源更正、格式變動或解析錯誤而有誤差或延遲**。一切以[公開資訊觀測站](https://mopsov.twse.com.tw/)公告的原始資料為準。
-- 公司申報的平均數與中位數受員工組成（例如產線人員比例）、獎金與員工酬勞發放等因素影響，**不代表特定職位或個人的實際薪資**。
-- 本工具與其輸出**僅供參考**，不構成求職、薪資談判、投資或其他任何決策的建議。使用者應自行查證並承擔使用風險，作者不對任何直接或間接損失負責。
-- 使用本工具時請遵守各資料來源網站的使用條款。
+- This is an **unofficial** personal project. It is **not affiliated** with the Taiwan Stock Exchange, the Taipei Exchange, MOPS or any listed company.
+- Data is scraped and parsed automatically from public sources and **may contain errors or delays** due to source corrections, format changes or parsing mistakes. The original data published on [MOPS](https://mopsov.twse.com.tw/) prevails.
+- Reported averages and medians depend on workforce composition (e.g. share of production-line staff), bonus and profit-sharing payouts and other factors. They **do not represent the actual pay of any specific position or individual**.
+- This tool and its output are **for reference only** and do not constitute advice for job seeking, salary negotiation, investment or any other decision. Users should verify the data themselves and use it at their own risk. The author is not liable for any direct or indirect loss.
+- Please comply with the terms of use of each data source when using this tool.
 
-## 授權
+## License
 
 [MIT License](LICENSE) © 2026 MinKuanIsHere
