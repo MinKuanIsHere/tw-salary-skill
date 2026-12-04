@@ -275,8 +275,11 @@ def main():
             by.setdefault(y, {})[ds] = (rec, table)
 
     if a.json:
+        rank_key = {"t100sb15": "median", "t100sb14": "avg_salary"}
         print(json.dumps({"company": co, "unit": "仟元/人", "years": {
-            y: {ds: rec for ds, (rec, _) in v.items()} for y, v in sorted(by.items())
+            y: {ds: {**rec, "industry_rank": rank(t, co["code"], rank_key[ds])}
+                for ds, (rec, t) in v.items()}
+            for y, v in sorted(by.items())
         }}, ensure_ascii=False, indent=2))
         return
 
