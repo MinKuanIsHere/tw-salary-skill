@@ -36,7 +36,7 @@ Skills directories by agent (check your agent's docs for the latest list):
 | [OpenAI Codex](https://developers.openai.com/codex/skills) | `~/.agents/skills/` | `.agents/skills/` |
 | [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `~/.gemini/skills/` or `~/.agents/skills/` | `.gemini/skills/` or `.agents/skills/` |
 | [GitHub Copilot](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) | `~/.copilot/skills/` | `.github/skills/`, `.agents/skills/` or `.claude/skills/` |
-| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | `~/.hermes/skills/` | `.hermes/skills/` or `.agents/skills/` (run `hermes skills trust` in the repo first) |
+| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | `~/.hermes/skills/` (recommended) | `.hermes/skills/` or `.agents/skills/` (run `hermes skills trust` in the repo first; not picked up in `hermes -z` one-shot mode in our tests) |
 
 Restart the agent after installing so it picks up the skill.
 
