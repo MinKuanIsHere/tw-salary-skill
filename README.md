@@ -39,6 +39,21 @@ Skills directories by agent (check your agent's docs for the latest list):
 
 Restart the agent after installing so it picks up the skill.
 
+### Network access (Codex and other sandboxed agents)
+
+The script needs internet access to fetch data from MOPS and the exchange OpenAPIs. Some agents run commands in a sandbox that blocks the network by default; Codex's `workspace-write` sandbox is one of them, so lookups may fail or ask for approval. To allow network access in Codex, add this to `~/.codex/config.toml`:
+
+```toml
+[sandbox_workspace_write]
+network_access = true
+```
+
+Or enable it for a single run:
+
+```bash
+codex -c sandbox_workspace_write.network_access=true
+```
+
 ### Agents without skill support
 
 Any agent that can run shell commands can use the script directly. Add a note like this to the agent's instruction file (for example `AGENTS.md`):

@@ -39,6 +39,21 @@ cp -r tw-salary-skill/tw-salary <你的專案>/.agents/skills/     # 只在某�
 
 安裝後重新啟動 agent 即可使用。
 
+### 網路權限（Codex 等有沙盒的 agent）
+
+腳本需要連網，才能從公開資訊觀測站和證交所、櫃買中心的 OpenAPI 抓資料。有些 agent 會在預設封鎖網路的沙盒裡執行指令，Codex 的 `workspace-write` 沙盒就是其中之一，因此查詢可能失敗或要求你核准。要讓 Codex 能連網，在 `~/.codex/config.toml` 加上：
+
+```toml
+[sandbox_workspace_write]
+network_access = true
+```
+
+或只在單次執行時開啟：
+
+```bash
+codex -c sandbox_workspace_write.network_access=true
+```
+
 ### 不支援 skill 的 agent
 
 只要 agent 能執行 shell 指令，就能直接使用腳本。在 agent 的指示檔（例如 `AGENTS.md`）加上類似這段：
