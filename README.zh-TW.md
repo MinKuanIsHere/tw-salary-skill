@@ -36,6 +36,7 @@ cp -r tw-salary-skill/tw-salary <你的專案>/.agents/skills/     # 只在某�
 | [OpenAI Codex](https://developers.openai.com/codex/skills) | `~/.agents/skills/` | `.agents/skills/` |
 | [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `~/.gemini/skills/` 或 `~/.agents/skills/` | `.gemini/skills/` 或 `.agents/skills/` |
 | [GitHub Copilot](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) | `~/.copilot/skills/` | `.github/skills/`、`.agents/skills/` 或 `.claude/skills/` |
+| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | `~/.hermes/skills/` | `.hermes/skills/` 或 `.agents/skills/`（需先在 repo 內執行 `hermes skills trust`） |
 
 安裝後重新啟動 agent 即可使用。
 
