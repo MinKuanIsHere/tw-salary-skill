@@ -2,9 +2,9 @@
 
 **English** | [繁體中文](README.zh-TW.md)
 
-A [Claude Code](https://claude.com/claude-code) Agent Skill. Ask Claude something like "幫我搜尋群聯薪水" ("look up Phison's salaries") and it fetches the company's **historical** employee salary median, average annual pay, industry peer average, benefit expenses and industry ranking from the Market Observation Post System (MOPS), then presents them as tables with a short analysis.
+An [Agent Skill](https://agentskills.io) that works with any AI coding agent supporting the open `SKILL.md` standard, including Claude Code, OpenAI Codex, Gemini CLI and GitHub Copilot. Ask your agent something like "幫我搜尋群聯薪水" ("look up Phison's salaries") and it fetches the company's **historical** employee salary median, average annual pay, industry peer average, benefit expenses and industry ranking from the Market Observation Post System (MOPS), then presents them as tables with a short analysis.
 
-It also works as a standalone command-line tool.
+It also works as a standalone command-line tool, so agents without skill support can still use it.
 
 ## Features
 
@@ -18,23 +18,40 @@ It also works as a standalone command-line tool.
 
 ## Installation
 
-Requires Python 3.9 or later.
+Requires Python 3.9 or later. The skill is the `tw-salary/` folder: copy it into your agent's skills directory.
 
 ```bash
 git clone https://github.com/MinKuanIsHere/tw-salary-skill.git
 
-# Personal scope: available in all projects
-cp -r tw-salary-skill/tw-salary ~/.claude/skills/
-
-# Or project scope: available in one project only
-cp -r tw-salary-skill/tw-salary <your-project>/.claude/skills/
+# Cross-agent location, read by Codex, Gemini CLI and GitHub Copilot
+cp -r tw-salary-skill/tw-salary ~/.agents/skills/            # personal (all projects)
+cp -r tw-salary-skill/tw-salary <your-project>/.agents/skills/  # one project only
 ```
 
-Restart Claude Code to load the skill.
+Skills directories by agent (check your agent's docs for the latest list):
+
+| Agent | Personal | Project |
+|---|---|---|
+| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/` | `.claude/skills/` |
+| [OpenAI Codex](https://developers.openai.com/codex/skills) | `~/.agents/skills/` | `.agents/skills/` |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `~/.gemini/skills/` or `~/.agents/skills/` | `.gemini/skills/` or `.agents/skills/` |
+| [GitHub Copilot](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) | `~/.copilot/skills/` | `.github/skills/`, `.agents/skills/` or `.claude/skills/` |
+
+Restart the agent after installing so it picks up the skill.
+
+### Agents without skill support
+
+Any agent that can run shell commands can use the script directly. Add a note like this to the agent's instruction file (for example `AGENTS.md`):
+
+```markdown
+To look up salary data for a Taiwan-listed company, run
+`python3 <path>/tw-salary/scripts/tw_salary.py <company name or stock code>`
+and follow the response guidelines in `<path>/tw-salary/SKILL.md`.
+```
 
 ## Usage
 
-### In Claude Code
+### In your agent
 
 ```
 幫我搜尋群聯薪水                         (Look up Phison's salaries)

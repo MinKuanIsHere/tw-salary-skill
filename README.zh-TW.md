@@ -2,9 +2,9 @@
 
 [English](README.md) | **繁體中文**
 
-一個 [Claude Code](https://claude.com/claude-code) Agent Skill。對 Claude 說「幫我搜尋群聯薪水」，就會從公開資訊觀測站抓取該公司**歷年**的員工薪資中位數、平均年薪、同業平均、福利費用與產業排名，整理成表格並附上解讀。
+一個 [Agent Skill](https://agentskills.io)，適用於所有支援開放 `SKILL.md` 標準的 AI coding agent，包括 Claude Code、OpenAI Codex、Gemini CLI 和 GitHub Copilot。對你的 agent 說「幫我搜尋群聯薪水」，就會從公開資訊觀測站抓取該公司**歷年**的員工薪資中位數、平均年薪、同業平均、福利費用與產業排名，整理成表格並附上解讀。
 
-也可以當作一般命令列工具單獨使用。
+也可以當作一般命令列工具單獨使用，所以不支援 skill 的 agent 也能用。
 
 ## 功能
 
@@ -18,23 +18,40 @@
 
 ## 安裝
 
-需要 Python 3.9 以上。
+需要 Python 3.9 以上。skill 本體是 `tw-salary/` 資料夾，把它複製到你的 agent 的 skills 目錄即可。
 
 ```bash
 git clone https://github.com/MinKuanIsHere/tw-salary-skill.git
 
-# 個人層級：所有專案都能用
-cp -r tw-salary-skill/tw-salary ~/.claude/skills/
-
-# 或專案層級：只在某個專案使用
-cp -r tw-salary-skill/tw-salary <你的專案>/.claude/skills/
+# 跨 agent 通用位置，Codex、Gemini CLI、GitHub Copilot 都會讀取
+cp -r tw-salary-skill/tw-salary ~/.agents/skills/            # 個人層級（所有專案）
+cp -r tw-salary-skill/tw-salary <你的專案>/.agents/skills/     # 只在某個專案使用
 ```
 
-重新啟動 Claude Code 後即可使用。
+各 agent 的 skills 目錄（最新清單請以各 agent 官方文件為準）：
+
+| Agent | 個人層級 | 專案層級 |
+|---|---|---|
+| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/` | `.claude/skills/` |
+| [OpenAI Codex](https://developers.openai.com/codex/skills) | `~/.agents/skills/` | `.agents/skills/` |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `~/.gemini/skills/` 或 `~/.agents/skills/` | `.gemini/skills/` 或 `.agents/skills/` |
+| [GitHub Copilot](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) | `~/.copilot/skills/` | `.github/skills/`、`.agents/skills/` 或 `.claude/skills/` |
+
+安裝後重新啟動 agent 即可使用。
+
+### 不支援 skill 的 agent
+
+只要 agent 能執行 shell 指令，就能直接使用腳本。在 agent 的指示檔（例如 `AGENTS.md`）加上類似這段：
+
+```markdown
+查詢台灣上市櫃公司薪資時，執行
+`python3 <路徑>/tw-salary/scripts/tw_salary.py <公司簡稱或代號>`
+並依照 `<路徑>/tw-salary/SKILL.md` 的回覆格式回答。
+```
 
 ## 使用方式
 
-### 在 Claude Code 中
+### 在 agent 中
 
 ```
 幫我搜尋群聯薪水

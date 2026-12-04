@@ -1,6 +1,8 @@
 ---
 name: tw-salary
 description: 查詢台灣上市/上櫃公司歷年員工薪資與福利（薪資中位數、平均年薪、同業/產業平均、福利費用、產業排名、男女薪資），資料來自公開資訊觀測站。當使用者說「幫我搜尋 XX 薪水」「XX 薪資」「XX 員工福利」「XX 年薪多少」或比較多家台灣公司薪水時使用。Look up historical employee salary & benefit data (median / average pay, industry peers) for Taiwan-listed (TWSE/TPEx) companies.
+license: MIT
+compatibility: Requires Python 3.9+ and internet access to mopsov.twse.com.tw, openapi.twse.com.tw and www.tpex.org.tw.
 ---
 
 # 台灣上市櫃公司薪資查詢
